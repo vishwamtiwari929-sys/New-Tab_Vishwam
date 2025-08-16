@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>New Tab – Vishwam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+  
+  :root {
+    --bg-dark: #0a0a1a;
+    --bg-glass: rgba(10, 10, 26, 0.5);
+    --neon-blue: #00f0ff;
+    --neon-purple: #8a00ff;
+    --neon-cyan: #00fff7;
+    --neon-red: #c20000;
+    --text-light: #c0c6ff;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', monospace;
+    color: var(--text-light);
+    background: radial-gradient(circle at center, #070720, #000012 90%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('https://i.gifer.com/origin/3d/3d7e6b276e17bc967257af8779fc0191.gif') center center/cover no-repeat;
+    opacity: 0.08;
+    z-index: -2;
+    pointer-events: none;
+    filter: brightness(0.3);
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  
+  /* Dynamic greeting title */
+  .main-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: neonGlow 2.5s ease-in-out infinite alternate;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+    text-shadow: 0 0 20px var(--neon-cyan);
+  }
+  
+  @keyframes neonGlow {
+    0% {
+      text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-purple), 0 0 30px var(--neon-red);
+    }
+    100% {
+      text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-purple), 0 0 50px var(--neon-red);
+    }
+  }
+  
+  .top-bar {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    z-index: 1000;
+    padding: 12px 24px;
+    border-radius: 24px;
+    border: 2px solid var(--neon-cyan);
+    background: var(--bg-glass);
+    box-shadow: 0 0 8px var(--neon-cyan), 0 0 15px var(--neon-purple);
+    backdrop-filter: blur(16px);
+  }
+  
+  .brand {
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 1.2px;
+    color: var(--neon-purple);
+    text-shadow: 0 0 8px var(--neon-purple);
+  }
+  
+  .top-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 12px;
+  }
+  
+  .icon-btn {
+    border: 2px solid var(--neon-red);
+    background: transparent;
+    color: var(--neon-red);
+    padding: 10px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 4px var(--neon-red), 0 0 12px var(--neon-red);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .icon-btn:hover {
+    background: var(--neon-red);
+    color: var(--bg-dark);
+    box-shadow: 0 0 10px var(--neon-red), 0 0 30px var(--neon-red), 0 0 40px var(--neon-red);
+    transform: scale(1.05);
+  }
+  
+  .grid {
+    width: 100%;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    justify-content: center;
+    align-items: start;
+  }
+  
+  .card {
+    background: var(--bg-glass);
+    border-radius: 24px;
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-purple);
+    padding: 24px 28px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(20px);
+    color: var(--text-light);
+    position: relative;
+    overflow: hidden;
+    height: fit-content;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 40px var(--neon-red), 0 0 70px var(--neon-red), 0 0 100px var(--neon-red);
+  }
+  
+  /* Clock */
+  .clock-card {
+    text-align: center;
+  }
+  .clock {
+    font-size: 4.8rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-purple);
+    margin-bottom: 8px;
+  }
+  .date {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--neon-purple);
+    letter-spacing: 1.5px;
+  }
+  
+  /* Search */
+  .search {
+    display: flex;
+    height: 52px;
+    width: 100%;
+  }
+  .search input {
+    flex: 1;
+    height: 100%;
+    padding: 0 18px;
+    border-radius: 16px 0 0 16px;
+    border: 2px solid var(--neon-cyan);
+    outline: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 12px var(--neon-cyan);
+    transition: box-shadow 0.2s ease;
+  }
+  .search input::placeholder {
+    color: rgba(192, 198, 255, 0.5);
+    font-style: italic;
+  }
+  .search input:focus {
+    box-shadow: 0 0 14px var(--neon-purple), inset 0 0 16px var(--neon-purple);
+  }
+  .search button {
+    border: none;
+    border-radius: 0 16px 16px 0;
+    cursor: pointer;
+    padding: 0 24px;
+    color: var(--bg-dark);
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-red));
+    box-shadow: 0 0 24px var(--neon-red), 0 0 48px var(--neon-purple);
+    font-size: 1.8rem;
+    transition: all 0.3s ease;
+  }
+  .search button:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 30px var(--neon-red), 0 0 60px var(--neon-red);
+  }
+  
+  /* Weather */
+  .weather-card {
+    text-align: center;
+  }
+  .card h3 {
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 12px var(--neon-cyan);
+    margin: 0 0 14px 0;
+  }
+  .weather-wrap {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .wx-temp {
+    font-size: 3.6rem;
+    font-weight: 900;
+    color: var(--neon-red);
+    text-shadow: 0 0 14px var(--neon-red), 0 0 28px var(--neon-red);
+  }
+  .wx-desc {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--neon-purple);
+    opacity: 0.9;
+    margin-bottom: 6px;
+  }
+  .wx-minmax {
+    font-size: 1.1rem;
+    color: var(--neon-cyan);
+    opacity: 0.85;
+  }
+  .unit-toggle {
+    margin-top: 12px;
+  }
+  .unit-toggle small {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    opacity: 0.9;
+  }
+  .unit-toggle strong {
+    font-size: 1.1rem;
+    color: var(--neon-red);
+    letter-spacing: 1.5px;
+  }
+  
+  /* Quote */
+  .quote-card {
+    text-align: center;
+  }
+  .quote {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--neon-purple);
+    text-shadow: 0 0 8px var(--neon-purple), 0 0 16px var(--neon-red);
+    line-height: 1.5;
+  }
+  
+  /* Todos */
+  .todo-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .todo-header input[type="text"] {
+    flex: 2;
+    min-width: 180px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    border: 2px solid var(--neon-cyan);
+    background: transparent;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 10px var(--neon-cyan);
+    transition: box-shadow 0.3s ease;
+  }
+  .todo-header input[type="date"] {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    border: 2px solid var(--neon-cyan);
+    background: transparent;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 10px var(--neon-cyan);
+    transition: box-shadow 0.3s ease;
+  }
+  .todo-header input::placeholder {
+    font-style: italic;
+    color: rgba(192, 198, 255, 0.5);
+  }
+  .todo-header input:focus {
+    box-shadow: 0 0 14px var(--neon-purple), inset 0 0 18px var(--neon-purple);
+  }
+  .todo-add {
+    padding: 14px 26px;
+    border: none;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-red));
+    color: var(--bg-dark);
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 0 18px var(--neon-red), 0 0 36px var(--neon-purple);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .todo-add:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 30px var(--neon-red), 0 0 60px var(--neon-red);
+  }
+  .todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .todo-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 26px;
+    background: var(--bg-glass);
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 18px var(--neon-cyan), 0 0 36px var(--neon-purple);
+    cursor: grab;
+    transition: box-shadow 0.3s ease;
+  }
+  .todo-item.dragging {
+    opacity: 0.6;
+    box-shadow: none;
+  }
+  .todo-title {
+    font-weight: 700;
+    color: var(--text-light);
+    outline: none;
+    font-size: 1rem;
+    white-space: pre-wrap;
+  }
+  .todo-meta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--neon-purple);
+    opacity: 0.75;
+    margin-top: 4px;
+  }
+  .todo-actions button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(194, 0, 0, 0.25);
+    color: var(--neon-red);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 0.9rem;
+  }
+  .todo-actions button:hover {
+    background: rgba(194, 0, 0, 0.5);
+  }
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pill {
+    padding: 10px 18px;
+    border-radius: 28px;
+    border: 2px solid var(--neon-cyan);
+    background: transparent;
+    color: var(--neon-cyan);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  .pill.active {
+    background: var(--neon-red);
+    color: var(--bg-dark);
+    border-color: var(--neon-red);
+  }
+  .empty {
+    opacity: 0.5;
+    padding: 20px;
+    text-align: center;
+    font-style: italic;
+    color: var(--neon-cyan);
+    font-size: 1rem;
+  }
+  
+  /* Bookmarks */
+  .bm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .bm {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    border-radius: 28px;
+    border: 2px solid var(--neon-purple);
+    background: var(--bg-glass);
+    color: var(--neon-cyan);
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    box-shadow: 0 0 14px var(--neon-purple), 0 0 28px var(--neon-red);
+    transition: transform 0.25s ease;
+  }
+  .bm:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 28px var(--neon-red), 0 0 56px var(--neon-red);
+  }
+  .bm img {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    filter: drop-shadow(0 0 3px var(--neon-red));
+  }
+  
+  /* AI button */
+  .ai-button {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--neon-red);
+    color: var(--neon-red);
+    background: radial-gradient(circle at 20% 20%, var(--neon-red), var(--neon-purple));
+    cursor: pointer;
+    box-shadow: 0 0 25px var(--neon-red), 0 0 50px var(--neon-purple);
+    transition: transform 0.2s ease;
+    font-size: 2rem;
+    z-index: 999;
+  }
+  .ai-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px var(--neon-red), 0 0 80px var(--neon-purple);
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(10, 10, 26, 0.3);
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--neon-cyan);
+    border-radius: 6px;
+    box-shadow: 0 0 6px var(--neon-cyan);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-purple);
+    box-shadow: 0 0 10px var(--neon-purple);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .container {
+      padding: 100px 16px 40px;
+    }
+    .main-title { 
+      font-size: 2.4rem; 
+      margin-bottom: 16px;
+    }
+    .clock { font-size: 3.2rem; }
+    .top-bar { 
+      left: 12px; 
+      right: 12px; 
+      top: 12px;
+      padding: 10px 16px; 
+    }
+    .brand { font-size: 1.4rem; }
+    .icon-btn { 
+      padding: 8px 12px; 
+      font-size: 0.9rem; 
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .todo-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .todo-header input[type="text"],
+    .todo-header input[type="date"] {
+      flex: none;
+      width: 100%;
+    }
+    .bm-grid {
+      grid-template-columns: 1fr;
+    }
+    .ai-button {
+      bottom: 16px;
+      right: 16px;
+      width: 56px;
+      height: 56px;
+      font-size: 1.6rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .main-title { font-size: 2rem; }
+    .clock { font-size: 2.8rem; }
+    .wx-temp { font-size: 2.4rem; }
+    .card { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand">NovaTab</div>
+    <div class="top-actions">
+      <button class="icon-btn" id="unitBtn" title="Toggle °C/°F">°C</button>
+      <button class="icon-btn" id="themeBtn" title="Light/Dark">☀️</button>
+    </div>
+  </div>
+  
+  <div class="container">
+    <!-- Dynamic greeting title -->
+    <div class="main-title" id="mainTitle"></div>
+    
+    <div class="grid">
+      <!-- Clock -->
+      <section class="card clock-card" id="clockCard">
+        <div class="clock" id="clock"></div>
+        <div class="date" id="date"></div>
+      </section>
+      
+      <!-- Search -->
+      <section class="card" id="searchCard">
+        <div class="search">
+          <input id="search" type="text" placeholder="Search Google… (press Enter)" />
+          <button id="searchBtn">🔍</button>
+        </div>
+      </section>
+      
+      <!-- Weather -->
+      <section class="card weather-card" id="weatherCard">
+        <h3>Weather</h3>
+        <div class="weather-wrap">
+          <div class="wx-temp" id="wxTemp">Loading...</div>
+          <div>
+            <div class="wx-desc" id="wxDesc">Getting weather data</div>
+            <div class="wx-minmax" id="wxMinMax">Please wait...</div>
+          </div>
+        </div>
+        <div class="unit-toggle"><small>Unit:</small> <strong id="unitLabel">°C</strong></div>
+      </section>
+      
+      <!-- Quote -->
+      <section class="card quote-card" id="quoteCard">
+        <h3>Quote of the Day</h3>
+        <div class="quote" id="quote"></div>
+      </section>
+      
+      <!-- Todos -->
+      <section class="card" id="todoCard">
+        <h3>My Tasks</h3>
+        <div class="todo-header">
+          <input id="todoText" type="text" placeholder="Add a task…" />
+          <input id="todoDue" type="date" />
+          <button class="todo-add" id="addTodo">Add</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="empty" id="todoEmpty">No tasks yet. Add one! ✅</div>
+        <div class="filters">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="active">Active</button>
+          <button class="pill" data-filter="done">Completed</button>
+          <button class="pill" id="clearDone">Clear Completed</button>
+        </div>
+      </section>
+      
+      <!-- Bookmarks -->
+      <section class="card" id="bookmarksCard">
+        <h3>Bookmarks</h3>
+        <div class="bm-grid" id="bmGrid"></div>
+      </section>
+    </div>
+  </div>
+  
+  <!-- AI Popup Button -->
+  <button class="ai-button" id="aiBtn" title="Open ChatGPT">⚡</button>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+};
+
+// ==== DYNAMIC GREETING ====
+function updateGreeting() {
+  const hour = new Date().getHours();
+  let greet;
+  if (hour < 5) greet = "Good night";
+  else if (hour < 12) greet = "Good morning";
+  else if (hour < 17) greet = "Good afternoon";
+  else if (hour < 21) greet = "Good evening";
+  else greet = "Good night";
+  $('#mainTitle').textContent = `${greet}, Vishwam!`;
+}
+updateGreeting();
+setInterval(updateGreeting, 10 * 60 * 1000);
+
+// ==== CLOCK & DATE ====
+function updateClock(){
+  const now = new Date();
+  const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const date = now.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  $('#clock').textContent = time;
+  $('#date').textContent = date;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ==== SEARCH ====
+$('#searchBtn').addEventListener('click', doSearch);
+$('#search').addEventListener('keydown', e => { if(e.key === 'Enter') doSearch(); });
+function doSearch(){
+  const q = $('#search').value.trim();
+  if(!q) return;
+  window.location.href = `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+}
+$('#search').focus();
+
+// ==== THEME TOGGLE ====
+(function initTheme(){
+  const saved = store.get('nova_theme','dark');
+  if(saved === 'light') document.body.classList.add('light-mode');
+  updateThemeBtn();
+})();
+$('#themeBtn').addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+  store.set('nova_theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+  updateThemeBtn();
+});
+function updateThemeBtn(){ 
+  $('#themeBtn').textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️'; 
+}
+
+// ==== AI POPUP ====
+$('#aiBtn').addEventListener('click', () => {
+  window.open('https://chat.openai.com','ChatGPT','width=500,height=700,resizable=yes,scrollbars=yes');
+});
+
+// ==== WEATHER ====
+let useF = store.get('nova_unit','C') === 'F';
+updateUnitLabel();
+$('#unitBtn').addEventListener('click', () => {
+  useF = !useF;
+  store.set('nova_unit', useF ? 'F' : 'C');
+  updateUnitLabel();
+  renderWeather(lastWx);
+});
+let lat = null, lon = null, lastWx = null;
+if(navigator.geolocation){
+  navigator.geolocation.getCurrentPosition(async pos => {
+    lat = pos.coords.latitude;
+    lon = pos.coords.longitude;
+    await fetchWeather();
+  }, async () => {
+    lat = 28.6139; lon = 77.2090;
+    await fetchWeather();
+  }, {timeout: 8000});
+} else {
+  lat = 28.6139; lon = 77.2090;
+  fetchWeather();
+}
+async function fetchWeather(){
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
+    const resp = await fetch(url);
+    const json = await resp.json();
+    lastWx = json;
+    renderWeather(json);
+  } catch {
+    $('#wxDesc').textContent = 'Weather unavailable';
+  }
+}
+function cToF(c){return (c*9/5)+32;}
+function wxCodeDesc(code){
+  const map = {
+    0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',
+    51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',
+    66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',
+    80:'Rain showers',81:'Rain showers',82:'Rain showers heavy',95:'Thunderstorm',96:'Thunderstorm w/ hail',
+    99:'Thunderstorm w/ heavy hail'
+  };
+  return map[code]||'—';
+}
+function renderWeather(data){
+  if(!data?.current_weather) return;
+  const curC = data.current_weather.temperature;
+  const minC = data.daily.temperature_2m_min[0];
+  const maxC = data.daily.temperature_2m_max;
+  const code = data.current_weather.weathercode;
+  const t = useF ? Math.round(cToF(curC)) + '°F' : Math.round(curC) + '°C';
+  const lo = useF ? Math.round(cToF(minC)) + '°' : Math.round(minC) + '°';
+  const hi = useF ? Math.round(cToF(maxC)) + '°' : Math.round(maxC) + '°';
+  $('#wxTemp').textContent = t;
+  $('#wxDesc').textContent = wxCodeDesc(code);
+  $('#wxMinMax').textContent = `H: ${hi}  •  L: ${lo}`;
+}
+function updateUnitLabel(){
+  $('#unitLabel').textContent = useF ? '°F' : '°C';
+  $('#unitBtn').textContent = useF ? '°F' : '°C';
+}
+
+// ===== QUOTE =====
+const quotes = [
+  "Be better than yesterday.",
+  "Small steps, big gains.",
+  "Focus > Motivation.",
+  "Great things never come from comfort zones.",
+  "Do something today your future self will thank you for.",
+  "Ship it, then polish it.",
+  "Progress, not perfection.",
+  "The best time to plant a tree was 20 years ago. The second best time is now.",
+  "Success is the sum of small efforts repeated day in and day out."
+];
+$('#quote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+// ===== TODOS =====
+let todos = store.get('nova_todos', []);
+let filter = store.get('nova_todo_filter', 'all');
+updateFilterUI();
+renderTodos();
+
+$('#addTodo').addEventListener('click', addTodo);
+$('#todoText').addEventListener('keydown', e => { if(e.key === 'Enter') addTodo(); });
+$('#clearDone').addEventListener('click', () => {
+  todos = todos.filter(t => !t.done);
+  saveTodos();
+  renderTodos();
+});
+$$('#todoCard .pill[data-filter]').forEach(el =>
+  el.addEventListener('click', () => {
+    filter = el.dataset.filter;
+    store.set('nova_todo_filter', filter);
+    updateFilterUI();
+    renderTodos();
+  })
+);
+
+function updateFilterUI() {
+  $$('#todoCard .pill').forEach(p => p.classList.remove('active'));
+  $(`#todoCard .pill[data-filter="${filter}"]`)?.classList.add('active');
+}
+
+function addTodo() {
+  const text = $('#todoText').value.trim();
+  const due = $('#todoDue').value || null;
+  if (!text) return;
+  todos.push({ id: crypto.randomUUID(), text, due, done: false, created: Date.now() });
+  $('#todoText').value = '';
+  $('#todoDue').value = '';
+  saveTodos();
+  renderTodos();
+}
+
+function saveTodos() {
+  store.set('nova_todos', todos);
+}
+
+function renderTodos() {
+  const list = $('#todoList');
+  list.innerHTML = '';
+  const filtered = todos.filter(t =>
+    filter === 'all' ? true : filter === 'active' ? !t.done : t.done
+  );
+  $('#todoEmpty').style.display = filtered.length ? 'none' : 'block';
+  filtered.forEach(t => list.appendChild(createTodoElement(t)));
+  enableDrag(list);
+}
+
+function createTodoElement(t) {
+  const li = document.createElement('li');
+  li.className = 'todo-item';
+  li.draggable = true;
+  li.dataset.id = t.id;
+
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = t.done;
+  cb.addEventListener('change', () => {
+    t.done = cb.checked;
+    saveTodos();
+    renderTodos();
+  });
+
+  const body = document.createElement('div');
+
+  const title = document.createElement('div');
+  title.className = 'todo-title';
+  title.textContent = t.text;
+  title.contentEditable = true;
+  title.spellcheck = false;
+  title.addEventListener('blur', () => {
+    t.text = title.textContent.trim() || t.text;
+    saveTodos();
+  });
+
+  const meta = document.createElement('div');
+  meta.className = 'todo-meta';
+  meta.textContent = t.due ? `Due: ${new Date(t.due).toLocaleDateString()}` : 'No due date';
+
+  body.appendChild(title);
+  body.appendChild(meta);
+
+  const actions = document.createElement('div');
+  actions.className = 'todo-actions';
+
+  const del = document.createElement('button');
+  del.textContent = 'Delete';
+  del.addEventListener('click', () => {
+    todos = todos.filter(x => x.id !== t.id);
+    saveTodos();
+    renderTodos();
+  });
+
+  actions.appendChild(del);
+  li.appendChild(cb);
+  li.appendChild(body);
+  li.appendChild(actions);
+
+  return li;
+}
+
+function enableDrag(list) {
+  let dragEl = null;
+  list.querySelectorAll('.todo-item').forEach(item => {
+    item.addEventListener('dragstart', () => { dragEl = item; item.classList.add('dragging'); });
+    item.addEventListener('dragend', () => { item.classList.remove('dragging'); reorderFromDOM(); });
+  });
+  list.addEventListener('dragover', e => {
+    e.preventDefault();
+    const after = getDragAfterElement(list, e.clientY);
+    if (!dragEl) return;
+    if (after == null) list.appendChild(dragEl);
+    else list.insertBefore(dragEl, after);
+  });
+}
+
+function getDragAfterElement(container, y) {
+  const els = [...container.querySelectorAll('.todo-item:not(.dragging)')];
+  return els.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height/2;
+    if (offset < 0 && offset > closest.offset) return { offset, element: child };
+    else return closest;
+  }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+function reorderFromDOM() {
+  const order = $$('#todoList .todo-item').map(li => li.dataset.id);
+  todos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  saveTodos();
+}
+
+// ===== BOOKMARKS =====
+let bookmarks = store.get('nova_bookmarks', [
+  { title: 'ChatGPT', url: 'https://chat.openai.com' },
+  { title: 'Google', url: 'https://www.google.com' },
+  { title: 'YouTube', url: 'https://www.youtube.com' },
+  { title: 'Gmail', url: 'https://mail.google.com' }
+]);
+renderBookmarks();
+
+function renderBookmarks() {
+  const grid = $('#bmGrid');
+  grid.innerHTML = '';
+  bookmarks.forEach(b => {
+    const a = document.createElement('a');
+    a.className = 'bm';
+    a.href = b.url;
+    a.target = '_blank';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(b.url)}`;
+    const title = document.createElement('div');
+    title.textContent = b.title;
+    a.appendChild(img);
+    a.appendChild(title);
+    grid.appendChild(a);
+  });
+}
+</script>
+</body>
+</html>
